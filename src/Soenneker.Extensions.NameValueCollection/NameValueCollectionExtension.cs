@@ -30,7 +30,7 @@ public static class NameValueCollectionExtension
         if (count == 0)
             return [];
 
-        var result = new Dictionary<string, string>(count, StringComparer.Ordinal);
+        Dictionary<string, string>? result = null;
 
         for (int i = 0; i < count; i++)
         {
@@ -44,10 +44,10 @@ public static class NameValueCollectionExtension
             if (value.IsNullOrEmpty())
                 continue;
 
-            // Direct assignment avoids Add + exception path
+            result ??= new Dictionary<string, string>(count - i, StringComparer.Ordinal);
             result[key] = value;
         }
 
-        return result;
+        return result ?? new Dictionary<string, string>(StringComparer.Ordinal);
     }
 }
